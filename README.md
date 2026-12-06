@@ -2,7 +2,7 @@
 
 Personal portfolio built with React, Vite and Tailwind CSS.
 
-🔗 **Live:** https://portfolio-vercel-d916.vercel.app/
+🔗 **Live:** https://portfolio-lake-alpha-40.vercel.app/
 
 ## Features
 - Sections: Hero, About, Skills, Projects, Coding Profiles, Experience, Contact
