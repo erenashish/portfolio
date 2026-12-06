@@ -22,3 +22,7 @@ function App() {
 }
 
 export default App;
+import CodingProfiles from "./components/CodingProfiles";
+
+// inside your return, e.g. after Projects:
+<CodingProfiles />
