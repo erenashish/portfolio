@@ -67,7 +67,7 @@ const Experience = () => {
   }, []);
 
   return (
-    <section id="experience" ref={sectionRef} className="py-32 px-6 md:px-12 lg:px-20 bg-white text-black relative">
+    <section id="experience" ref={sectionRef} className="py-32 px-6 md:px-12 lg:px-20 bg-gradient-to-br from-orange-500 to-orange-600 text-black relative">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-24">
           <span className="exp-header text-orange-600 font-extrabold uppercase tracking-[0.2em] text-xs mb-4 block">
