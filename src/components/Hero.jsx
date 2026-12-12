@@ -210,7 +210,7 @@ const Hero = () => {
       </div>
 
       {/* MAIN CHARACTER IMAGE (Absolute Center) */}
-      <div className="main-image absolute bottom-0 left-1/2 -translate-x-1/2 w-full md:w-auto h-[50vh] md:h-[85vh] z-30 pointer-events-none flex justify-center items-end">
+      <div className="main-image absolute bottom-0 inset-x-0 w-full md:w-auto h-[50vh] md:h-[85vh] z-30 pointer-events-none flex justify-center items-end">
         <img
           src="/images/Ashish image.png"
           alt="Aashish Singh"
