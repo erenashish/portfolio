@@ -64,28 +64,36 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
+
+    if (!accessKey) {
+      setStatus('error');
+      setErrorMsg('Contact form is not configured yet (missing VITE_WEB3FORMS_KEY).');
+      return;
+    }
+
     setStatus('sending');
     setErrorMsg('');
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${portfolioData.contact.email}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: accessKey,
           name: formData.name,
           email: formData.email,
           message: formData.message,
-          _subject: `New Portfolio Message from ${formData.name}`,
-          _replyto: formData.email,
-          _template: 'table',
+          subject: `New Portfolio Message from ${formData.name}`,
+          from_name: 'Portfolio Contact Form',
         }),
       });
 
       const data = await response.json();
-      if (!response.ok || data.success === 'false' || data.success === false) {
+      if (!response.ok || !data.success) {
         throw new Error(data.message || 'Failed to send message.');
       }
 
