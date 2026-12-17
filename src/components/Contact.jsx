@@ -64,13 +64,7 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
-
-    if (!accessKey) {
-      setStatus('error');
-      setErrorMsg('Contact form is not configured yet (missing VITE_WEB3FORMS_KEY).');
-      return;
-    }
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY || '85acf831-8606-452b-8a3a-c49a7592b0e1';
 
     setStatus('sending');
     setErrorMsg('');
