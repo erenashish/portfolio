@@ -210,6 +210,67 @@ html:not(.dark) .text-outline-strong {
   animation: blink-cursor 1s step-end infinite;
 }
 
+/* Slow anticlockwise star rotation */
+@keyframes spin-ccw {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-ccw {
+  animation: spin-ccw 12s linear infinite;
+}
+
+/* Subtle sketch breathing & typing movement */
+@keyframes sketch-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes sketch-type {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  25% {
+    transform: translateY(-1.5px);
+  }
+  50% {
+    transform: translateY(0.5px);
+  }
+  75% {
+    transform: translateY(-1px);
+  }
+}
+
+.animate-sketch-bob {
+  animation: sketch-bob 3.6s ease-in-out infinite;
+}
+
+.animate-sketch-type {
+  animation: sketch-type 0.9s ease-in-out infinite;
+}
+
+@keyframes sketch-leg {
+  0%, 100% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateX(4px) rotate(-2deg);
+  }
+}
+
+.animate-sketch-leg {
+  transform-origin: 55% 60%;
+  animation: sketch-leg 1.8s ease-in-out infinite;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

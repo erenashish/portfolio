@@ -7,7 +7,7 @@ export default function Preloader({ onDone }) {
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    const duration = 900; // Fast millisecond boot sequence (900ms)
+    const duration = 1000; // 1 second (1000ms) boot sequence
     const start = performance.now();
     let rafId;
 
