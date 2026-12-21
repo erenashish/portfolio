@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import MarqueeStats from './components/MarqueeStats';
@@ -13,6 +14,7 @@ import Footer from './components/Footer';
 
 function App() {
   const [isDark, setIsDark] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -25,6 +27,7 @@ function App() {
 
   return (
     <div className="bg-dot-grid min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-[#c1ff3b] selection:text-[#0a0c0a]">
+      {loading && <Preloader onDone={() => setLoading(false)} />}
       <Navbar isDark={isDark} toggleTheme={() => setIsDark((prev) => !prev)} />
       <main>
         <Hero />

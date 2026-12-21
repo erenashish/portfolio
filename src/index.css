@@ -125,6 +125,42 @@ html:not(.dark) .text-outline-strong {
   -webkit-text-stroke: 2px #141413;
 }
 
+/* 3D Yellow hover effect for LET'S BUILD */
+.lets-build-3d {
+  color: transparent;
+  -webkit-text-stroke: 2px #141413;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, text-shadow 0.25s ease;
+}
+
+.dark .lets-build-3d {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.55);
+}
+
+.lets-build-3d:hover {
+  color: #ffd233;
+  -webkit-text-stroke: 2px #141413;
+  transform: perspective(600px) translateY(-6px) rotateX(8deg) scale(1.03);
+  text-shadow:
+    1px 1px 0 #141413,
+    2px 2px 0 #141413,
+    3px 3px 0 #141413,
+    4px 4px 0 #141413,
+    5px 5px 0 #141413,
+    6px 6px 0 #141413;
+}
+
+.dark .lets-build-3d:hover {
+  color: #ffd233;
+  -webkit-text-stroke: 2px #0a0c0a;
+  text-shadow:
+    1px 1px 0 #c1ff3b,
+    2px 2px 0 #c1ff3b,
+    3px 3px 0 #c1ff3b,
+    4px 4px 0 #c1ff3b,
+    5px 5px 0 #c1ff3b,
+    6px 6px 0 #0a0c0a;
+}
+
 /* Marquee animation */
 @keyframes marquee-scroll {
   0% {
