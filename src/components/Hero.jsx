@@ -1,227 +1,190 @@
-import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ArrowUpRight, Menu } from 'lucide-react';
-import { FaLinkedinIn, FaGithub, FaTwitter, FaInstagram } from 'react-icons/fa6';
+import React from 'react';
+import { ArrowDown, Mail } from 'lucide-react';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { portfolioData } from '../data/portfolioData';
 
-const Hero = () => {
-  const container = useRef(null);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const hoverPalette = [
+  'hover:text-[#ff3e7f]',
+  'hover:text-[#3b82f6]',
+  'hover:text-[#10b981]',
+  'hover:text-[#a855f7]',
+  'hover:text-[#f97316]',
+  'hover:text-[#c1ff3b]',
+];
 
-  useEffect(() => {
-    let ctx = gsap.context(() => {
-      const tl = gsap.timeline();
+function InteractiveName({ text, offset = 0 }) {
+  return (
+    <span className="inline-flex flex-wrap">
+      {text.split('').map((char, idx) => {
+        const colorClass = hoverPalette[(idx + offset) % hoverPalette.length];
+        return (
+          <span
+            key={`${char}-${idx}`}
+            className={`inline-block cursor-default transition-all duration-150 hover:-translate-y-1.5 ${colorClass}`}
+          >
+            {char === ' ' ? '\u00A0' : char}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
 
-      // 1. Navbar fade in
-      tl.from('.nav-item', {
-        y: -20,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out'
-      });
+const pillStyles = [
+  'bg-white dark:bg-[var(--bg-surface)]',
+  'bg-[#fde8f0] dark:bg-[var(--bg-surface)]',
+  'bg-[#e3f0ff] dark:bg-[var(--bg-surface)]',
+  'bg-[#fff8d6] dark:bg-[var(--bg-surface)]',
+];
 
-      // 2. Huge Text Reveal
-      tl.from('.huge-text', {
-        y: 100,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.15,
-        ease: 'power4.out',
-        rotate: 2
-      }, "-=0.5");
-
-      // 3. Subtitle and CTA fade in
-      tl.from('.hero-sub-element', {
-        x: -30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out'
-      }, "-=0.6");
-
-      // 4. Main Image Slide up
-      tl.from('.main-image', {
-        y: '100%',
-        opacity: 0,
-        duration: 1.2,
-        ease: 'power3.inOut'
-      }, "-=1.2");
-
-      // 5. Right side content (Quote & Availability)
-      tl.from('.right-element', {
-        x: 50,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: 'power3.out'
-      }, "-=0.8");
-
-      // 6. Social icons stagger pop
-      tl.from('.social-icon', {
-        scale: 0,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.1,
-        ease: 'back.out(1.7)'
-      }, "-=0.5");
-
-      // Floating animation for decorative shapes
-      gsap.to('.shape-1', {
-        y: -30,
-        x: -20,
-        duration: 4,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
-      });
-
-      gsap.to('.shape-2', {
-        y: 40,
-        x: 30,
-        duration: 5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
-      });
-    }, container);
-
-    return () => ctx.revert();
-  }, []);
+export default function Hero() {
+  const { hero } = portfolioData;
 
   return (
-    <section ref={container} className="relative min-h-screen w-full overflow-hidden flex flex-col md:flex-row bg-[#fafafa]">
+    <section
+      id="top"
+      className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden pb-8 pt-12 sm:pt-16"
+    >
+      <div className="hero-ambient-glow pointer-events-none absolute inset-0" />
 
-      {/* Horizontal Menu Bar */}
-      <nav className="absolute top-6 left-0 w-full z-50 flex justify-between items-center px-6 md:px-12 pointer-events-none">
-        {/* Logo */}
-        <div className="flex items-center gap-2 pointer-events-auto nav-item bg-white/10 backdrop-blur-md px-5 py-2.5 rounded-full border border-white/20 shadow-lg">
-          <div className="text-white font-extrabold text-xl tracking-tighter">
-            <span className="text-orange-500 mr-1">α</span> Aashish
-          </div>
-        </div>
-
-        {/* Horizontal Navigation Links */}
-        <div className="hidden lg:flex items-center gap-2 pointer-events-auto nav-item bg-white/90 backdrop-blur-md px-6 py-2.5 rounded-full shadow-lg border border-orange-100">
-          <a href="#work" className="px-4 py-2 rounded-full text-sm font-bold text-slate-700 hover:text-orange-600 hover:bg-orange-50 transition-all">WORK</a>
-          <a href="#about" className="px-4 py-2 rounded-full text-sm font-bold text-slate-700 hover:text-orange-600 hover:bg-orange-50 transition-all">ABOUT</a>
-          <a href="#experience" className="px-4 py-2 rounded-full text-sm font-bold text-slate-700 hover:text-orange-600 hover:bg-orange-50 transition-all">EXPERIENCE</a>
-          <a href="#contact" className="px-4 py-2 rounded-full text-sm font-bold text-slate-700 hover:text-orange-600 hover:bg-orange-50 transition-all">CONTACT</a>
-          <button className="ml-2 p-2 rounded-full bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-600 transition-colors">
-            <Menu size={18} />
-          </button>
-        </div>
-
-        {/* Mobile Nav Toggle */}
-        <div className="lg:hidden nav-item pointer-events-auto">
-          <button className="p-3 rounded-full bg-white text-orange-600 shadow-xl border border-orange-100">
-            <Menu size={20} />
-          </button>
-        </div>
-      </nav>
-
-      {/* LEFT SECTION (Orange Gradient with Rounded Corners) */}
-      <div className="w-full md:w-[55%] min-h-[60vh] md:min-h-screen relative flex flex-col justify-center px-6 md:px-12 lg:px-20 pt-28 pb-12 z-10 overflow-hidden md:rounded-r-[3rem] lg:rounded-r-[4rem] shadow-2xl shadow-orange-500/20"
-        style={{ background: 'linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%)' }}>
-
-        {/* GSAP Floating background shapes */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-40 pointer-events-none">
-          <div className="shape-1 absolute -top-[10%] -left-[10%] w-[50%] h-[50%] rounded-full bg-orange-700 blur-[80px]" />
-          <div className="shape-2 absolute bottom-[20%] right-[10%] w-[35%] h-[35%] rounded-full bg-orange-900 blur-[60px]" />
-        </div>
-
-        <div className="relative z-20 flex flex-col items-start mt-10 md:mt-0">
-
-          {/* HUGE TEXT for GSAP reveal */}
-          <h1
-            className="text-[4rem] sm:text-[6rem] md:text-[7.5rem] lg:text-[9.5rem] xl:text-[11.5rem] leading-[0.82] font-black text-white tracking-tighter uppercase mb-6 md:mb-10 w-[120%] md:w-[150%] max-w-[150vw]"
-            style={{ fontFamily: "'Inter', sans-serif" }}
+      <div className="relative flex w-full flex-1 flex-col justify-between px-6 sm:px-10 lg:px-[5vw]">
+        <div>
+        {/* Top Full-Width Status Banner with 4-point Star */}
+        <div className="relative mb-10">
+          {/* Pink 4-point Sparkle Star */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 36 36"
+            className="absolute -top-6 right-4 z-10 h-9 w-9 text-[#ff5c7c] drop-shadow-[2px_2px_0px_#141413] sm:right-8 sm:h-10 sm:w-10"
+            fill="currentColor"
           >
-            <div className="overflow-hidden"><span className="inline-block huge-text">AASHISH</span></div>
-            <div className="overflow-hidden"><span className="inline-block huge-text">SINGH</span></div>
+            <path d="M18 0 L22 14 L36 18 L22 22 L18 36 L14 22 L0 18 L14 14 Z" />
+          </svg>
+
+          <div className="font-mono-code flex w-full items-center justify-between rounded-full border-2 border-[var(--border-color)] bg-[#ffd43b] px-5 py-2.5 text-[11px] font-semibold tracking-widest text-[#141413] shadow-[3px_3px_0px_0px_#141413] dark:bg-[var(--bg-surface)] dark:text-[var(--text-muted)] dark:shadow-[3px_3px_0px_0px_rgba(0,0,0,0.85)]">
+            <span className="truncate">{hero.statusBanner}</span>
+          </div>
+        </div>
+
+        {/* Giant Display Name with Per-Letter Hover Colors & Full-Width Color Bar */}
+        <div className="relative mb-6">
+          <h1 className="font-display text-[clamp(3.75rem,10.5vw,10.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.025em]">
+            <span className="block">
+              <InteractiveName text={hero.firstName} offset={0} />
+            </span>
+            <span className="relative block">
+              <span
+                aria-hidden="true"
+                className="absolute bottom-[0.04em] left-0 right-0 h-[0.36em] bg-[#ffd233] dark:bg-[#c1ff3b]/30"
+              />
+              <span className="relative z-10">
+                <InteractiveName text={hero.lastName} offset={3} />
+              </span>
+            </span>
           </h1>
-
-          <p className="hero-sub-element text-white/90 text-lg md:text-xl font-medium mb-8 max-w-md leading-relaxed">
-            {portfolioData.hero.subtitle.split('\n').map((line, i) => (
-              <React.Fragment key={i}>
-                {line}<br />
-              </React.Fragment>
-            ))}
-          </p>
-
-          <button className="hero-sub-element group flex items-center gap-3 bg-white text-orange-600 px-6 py-3 md:px-8 md:py-4 rounded-full font-bold text-sm md:text-base shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.6)] transition-all hover:-translate-y-1">
-            {portfolioData.hero.cta}
-            <ArrowUpRight size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-          </button>
         </div>
 
-        {/* Socials / Trust area (Bottom Left) */}
-        <div className="relative z-20 mt-auto pt-16 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-          <div className="flex -space-x-3">
-            <a href={portfolioData.hero.socials[0].url} target="_blank" rel="noreferrer" className="social-icon w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-orange-500 bg-white flex items-center justify-center text-[#0077b5] shadow-lg relative z-[4] hover:-translate-y-1 transition-transform">
-              <FaLinkedinIn size={18} />
-            </a>
-            <a href={portfolioData.hero.socials[1].url} target="_blank" rel="noreferrer" className="social-icon w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-orange-500 bg-slate-900 flex items-center justify-center text-white shadow-lg relative z-[3] hover:-translate-y-1 transition-transform">
-              <FaGithub size={18} />
-            </a>
-            <div className="social-icon w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-orange-500 bg-[#1DA1F2] flex items-center justify-center text-white shadow-lg relative z-[2] hover:-translate-y-1 transition-transform">
-              <FaTwitter size={18} />
-            </div>
-            <div className="social-icon w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-orange-500 bg-[#E1306C] flex items-center justify-center text-white shadow-lg relative z-[1] hover:-translate-y-1 transition-transform">
-              <FaInstagram size={18} />
-            </div>
-          </div>
-          <p className="hero-sub-element text-white/80 text-xs md:text-sm max-w-[200px] leading-tight font-medium">
-            Connect with me across all social platforms.
-          </p>
-        </div>
-      </div>
+        {/* Monospace Tagline with Blinking Cursor */}
+        <p className="font-mono-code mb-7 text-sm text-[var(--text-primary)]/80 dark:text-[var(--text-muted)] sm:text-[15px]">
+          {hero.tagline}
+          <span
+            aria-hidden="true"
+            className="animate-cursor ml-1 inline-block h-4 w-2 translate-y-0.5 bg-emerald-600 dark:bg-[#c1ff3b]"
+          />
+        </p>
 
-      {/* RIGHT SECTION (White) */}
-      <div className="w-full md:w-[45%] min-h-[40vh] md:min-h-screen relative flex flex-col justify-between p-6 md:p-12 lg:p-20 pt-10 md:pt-32 z-0">
-
-        {/* Availability */}
-        <div className="right-element flex flex-col items-end text-right ml-auto z-20">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">AVAILABLE FOR</span>
-            <div className="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></div>
-          </div>
-          <h3 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
-            Internships &<br />Projects
-          </h3>
+        {/* Pastel Status Pills */}
+        <div className="mb-7 flex flex-wrap items-center gap-3">
+          {hero.pills.map((pill, idx) => {
+            const tilts = ['-rotate-1', 'rotate-[0.8deg]', '-rotate-[0.6deg]', 'rotate-1'];
+            return (
+              <span
+                key={pill.label}
+                className={`font-mono-code inline-flex items-center gap-2 rounded-full border-2 border-[var(--border-color)] px-4 py-1.5 text-[11px] font-bold tracking-wide text-[var(--text-primary)] shadow-[2px_2px_0px_0px_#141413] dark:shadow-[2px_2px_0px_0px_rgba(0,0,0,0.85)] ${tilts[idx % tilts.length]} ${pillStyles[idx % pillStyles.length]}`}
+              >
+                {pill.active && (
+                  <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-blue-600 dark:bg-[#c1ff3b]" />
+                )}
+                {pill.label}
+              </span>
+            );
+          })}
         </div>
 
-        {/* Quote Card */}
-        <div className="right-element bg-white rounded-3xl p-6 md:p-8 shadow-2xl shadow-slate-200 border border-slate-100 max-w-sm w-full relative z-20 mt-auto ml-auto">
-          <div className="text-orange-500 text-5xl font-serif leading-none absolute -top-5 left-6 opacity-60">"</div>
-          <p className="text-slate-600 text-sm md:text-base font-medium mb-6 pt-2">
-            {portfolioData.hero.quote.text}
-          </p>
-          <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold">
-              ID
-            </div>
-            <div>
-              <h4 className="text-slate-900 font-bold text-sm">{portfolioData.hero.quote.author}</h4>
-              <p className="text-orange-600 text-xs font-bold tracking-wide">{portfolioData.hero.quote.role}</p>
-            </div>
-          </div>
-        </div>
-      </div>
+        {/* CTA Buttons */}
+        <div className="mb-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="#work"
+            className="font-mono-code inline-flex items-center gap-2 rounded-full border-2 border-[#141413] bg-[#141413] px-6 py-3 text-xs font-bold tracking-wider text-white shadow-[3px_3px_0px_0px_#ff3e7f] transition-transform hover:-translate-y-0.5 dark:border-black/40 dark:bg-[#c1ff3b] dark:text-[#0a0c0a] dark:shadow-[3px_3px_0px_0px_rgba(0,0,0,0.9)]"
+          >
+            <ArrowDown className="h-3.5 w-3.5" />
+            VIEW MY WORK
+          </a>
 
-      {/* MAIN CHARACTER IMAGE (Absolute Center) */}
-      <div className="main-image absolute bottom-0 inset-x-0 w-full md:w-auto h-[50vh] md:h-[85vh] z-30 pointer-events-none flex justify-center items-end">
-        <img
-          src="/images/Ashish image.png"
-          alt="Aashish Singh"
-          className="h-full w-auto object-contain object-bottom drop-shadow-2xl"
-          style={{
-            filter: "drop-shadow(0px -10px 40px rgba(0,0,0,0.35))"
-          }}
-        />
+          <a
+            href="#thinking"
+            className="font-mono-code inline-flex items-center gap-2 rounded-full border-2 border-[var(--border-color)] bg-white px-5 py-3 text-xs font-bold tracking-wider text-[var(--text-primary)] shadow-[3px_3px_0px_0px_#141413] transition-transform hover:-translate-y-0.5 dark:bg-[var(--bg-surface)] dark:shadow-[3px_3px_0px_0px_rgba(0,0,0,0.85)]"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#141413] dark:bg-[#c1ff3b]" />
+            THINKING &amp; LEARNINGS
+          </a>
+
+          <a
+            href="#contact"
+            className="font-mono-code inline-flex items-center gap-2 rounded-full border-2 border-[var(--border-color)] bg-white px-5 py-3 text-xs font-bold tracking-wider text-[var(--text-primary)] shadow-[3px_3px_0px_0px_#141413] transition-transform hover:-translate-y-0.5 dark:bg-[var(--bg-surface)] dark:shadow-[3px_3px_0px_0px_rgba(0,0,0,0.85)]"
+          >
+            GET IN TOUCH
+          </a>
+        </div>
+
+        {/* Social Circles */}
+        <div className="mb-8 flex items-center gap-2.5">
+          <a
+            href={hero.socials.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-color)] bg-white/60 text-[var(--text-primary)] transition-colors hover:bg-[#ffd43b] dark:bg-[var(--bg-surface)] dark:text-[var(--text-muted)] dark:hover:border-[#c1ff3b] dark:hover:text-[var(--text-primary)]"
+          >
+            <FaGithub className="h-4 w-4" />
+          </a>
+          <a
+            href={hero.socials.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-color)] bg-white/60 text-[var(--text-primary)] transition-colors hover:bg-[#ffd43b] dark:bg-[var(--bg-surface)] dark:text-[var(--text-muted)] dark:hover:border-[#c1ff3b] dark:hover:text-[var(--text-primary)]"
+          >
+            <FaLinkedinIn className="h-4 w-4" />
+          </a>
+          <a
+            href={`mailto:${hero.socials.email}`}
+            aria-label="Email"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-color)] bg-white/60 text-[var(--text-primary)] transition-colors hover:bg-[#ffd43b] dark:bg-[var(--bg-surface)] dark:text-[var(--text-muted)] dark:hover:border-[#c1ff3b] dark:hover:text-[var(--text-primary)]"
+          >
+            <Mail className="h-4 w-4" />
+          </a>
+        </div>
+
+        {/* Specializations Line */}
+        <div className="font-mono-code mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[var(--text-muted)]">
+          {hero.specializations.map((spec) => (
+            <span key={spec} className="inline-flex items-center gap-1.5">
+              <span className="text-[var(--text-primary)] dark:text-[#c1ff3b]">▸</span>
+              {spec}
+            </span>
+          ))}
+        </div>
+        </div>
+
+        {/* Scroll Cue */}
+        <a
+          href="#about"
+          className="font-mono-code mt-6 inline-block text-[10px] tracking-[0.25em] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+        >
+          SCROLL
+        </a>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

@@ -1,91 +1,104 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
+import SectionHeader from './SectionHeader';
 import { portfolioData } from '../data/portfolioData';
-gsap.registerPlugin(ScrollTrigger);
 
-const About = () => {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    let ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          end: "bottom 25%",
-          toggleActions: "play none none reverse"
-        }
-      });
-
-      tl.from(".about-image", {
-        x: -50,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out"
-      })
-      .from(".about-text", {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power3.out"
-      }, "-=0.6")
-      .from(".about-highlight", {
-        scale: 0.8,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.1,
-        ease: "back.out(1.5)"
-      }, "-=0.4");
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+export default function About() {
+  const { about } = portfolioData;
 
   return (
-    <section id="about" ref={sectionRef} className="py-24 px-6 md:px-12 lg:px-20 bg-black text-white relative overflow-hidden">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-16 items-center">
-        
-        {/* Avatar / Profile Box */}
-        <div className="about-image w-full md:w-1/2 flex justify-center relative">
-          {/* Glowing Aura */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-orange-600/20 blur-[80px] rounded-full pointer-events-none"></div>
-          
-          <div className="relative group w-72 h-72 md:w-[400px] md:h-[400px] rounded-[3rem] overflow-hidden p-1 bg-gradient-to-br from-orange-500 to-black/0">
-            <div className="w-full h-full rounded-[2.9rem] overflow-hidden bg-black relative">
-              <img 
-                src="/images/ashish.png" 
-                alt="Aashish Singh" 
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+    <section id="about" className="mx-auto max-w-[1600px] px-6 py-24 sm:px-10 lg:px-14">
+      <SectionHeader
+        num="01"
+        title="about"
+        mutedTitle="- $ whoami"
+        subtitle={about.intro}
+        colorIdx={0}
+      />
+
+      <div className="grid gap-6 lg:grid-cols-12">
+        {/* Left: Terminal Window */}
+        <div className="neo-card overflow-hidden rounded-2xl bg-[#0b0d0b] text-neutral-200 lg:col-span-6">
+          <div className="flex items-center justify-between border-b border-neutral-800 bg-[#121512] px-4 py-3">
+            <div className="flex items-center gap-2">
+              <span className="h-3 w-3 rounded-full bg-rose-500/90" />
+              <span className="h-3 w-3 rounded-full bg-amber-400/90" />
+              <span className="h-3 w-3 rounded-full bg-emerald-400/90" />
             </div>
+            <span className="font-mono-code text-[11px] text-neutral-400">
+              {about.terminal.user}
+            </span>
+            <div className="w-10" />
+          </div>
+
+          <div className="font-mono-code space-y-3.5 p-5 text-xs leading-relaxed sm:p-6 sm:text-[13px]">
+            {about.terminal.commands.map((item, idx) => (
+              <div key={idx}>
+                <div className="text-neutral-400">
+                  <span className="text-[#c1ff3b]">$</span> {item.cmd}
+                </div>
+                {item.out && (
+                  <div
+                    className={`mt-1 whitespace-pre-line ${
+                      item.highlight ? 'text-[#c1ff3b]' : 'text-neutral-100'
+                    }`}
+                  >
+                    {item.out}
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Text Content */}
-        <div className="w-full md:w-1/2 flex flex-col items-start text-left relative z-10">
-          <span className="about-text text-orange-500 font-extrabold uppercase tracking-[0.2em] text-xs mb-4">About Me</span>
-          <h2 className="about-text text-4xl md:text-5xl lg:text-6xl font-black text-white mb-8 leading-none tracking-tighter">
-            Passionate Developer <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-600">& UI Specialist</span>
-          </h2>
-          <p className="about-text text-slate-400 text-lg md:text-xl leading-relaxed mb-10 font-medium">
-            {portfolioData.about.bio}
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-            {portfolioData.about.highlights.map((item, index) => (
-              <div key={index} className="about-highlight flex items-center gap-4 bg-white/5 border border-white/10 p-5 rounded-2xl hover:border-orange-500/50 hover:bg-orange-500/10 transition-colors">
-                <div className="w-2 h-2 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,1)]"></div>
-                <span className="text-slate-200 font-bold text-sm tracking-wide">{item}</span>
+        {/* Right: Structured Details Card */}
+        <div className="neo-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-6">
+          <div className="space-y-6">
+            <div>
+              <div className="font-mono-code mb-2 text-[11px] font-bold tracking-widest text-[#c1ff3b]">
+                // EDUCATION
               </div>
-            ))}
+              <div className="space-y-3">
+                {about.education.map((edu) => (
+                  <div key={edu.school}>
+                    <div className="text-sm font-semibold text-[var(--text-primary)]">
+                      {edu.school}
+                    </div>
+                    <div className="text-xs text-[var(--text-muted)]">{edu.degree}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-t border-dashed border-[var(--border-color)] pt-5">
+              <div className="font-mono-code mb-2.5 text-[11px] font-bold tracking-widest text-[#c1ff3b]">
+                // CURRENTLY
+              </div>
+              <div className="space-y-2 text-xs">
+                {about.currently.map((row) => (
+                  <div key={row.label} className="flex flex-col sm:flex-row sm:gap-2">
+                    <span className="font-semibold text-[var(--text-primary)]">
+                      {row.label} -
+                    </span>
+                    <span className="text-[var(--text-muted)]">{row.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-t border-dashed border-[var(--border-color)] pt-5">
+              <div className="font-mono-code mb-2 text-[11px] font-bold tracking-widest text-[#c1ff3b]">
+                // CERTIFICATION &amp; LANGUAGES
+              </div>
+              <p className="text-xs font-medium text-[var(--text-primary)]">
+                {about.certifications[0]}
+              </p>
+              <p className="mt-1 text-xs text-[var(--text-muted)]">
+                Languages: {about.languages}
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

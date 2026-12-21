@@ -1,26 +1,53 @@
 import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Mail } from 'lucide-react';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
+import { portfolioData } from '../data/portfolioData';
 
-const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+export default function Footer() {
   return (
-    <footer className="py-10 px-6 md:px-12 bg-black border-t border-white/10 text-slate-500 text-sm flex flex-col sm:flex-row justify-between items-center gap-6 relative z-10">
-      <p className="font-bold tracking-wide">© {new Date().getFullYear()} Aashish Singh. All rights reserved.</p>
-      
-      <button 
-        onClick={scrollToTop}
-        className="group flex items-center gap-3 text-slate-400 hover:text-white font-bold tracking-widest uppercase transition-colors cursor-pointer"
-      >
-        <span>Back to Top</span>
-        <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-orange-500 group-hover:bg-orange-500 group-hover:text-black group-hover:border-orange-500 transition-all shadow-[0_0_20px_rgba(249,115,22,0)] group-hover:shadow-[0_0_20px_rgba(249,115,22,0.4)]">
-          <ArrowUp size={18} />
+    <footer className="border-t border-[var(--border-color)] bg-[var(--bg-surface)] py-6">
+      <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-4 px-6 sm:flex-row sm:px-10 lg:px-14">
+        <div className="font-mono-code text-xs text-[var(--text-muted)]">
+          {portfolioData.brand} · Aashish Singh · {new Date().getFullYear()}
         </div>
-      </button>
+
+        <div className="flex items-center gap-3">
+          <a
+            href={portfolioData.hero.socials.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="text-[var(--text-muted)] transition-colors hover:text-[#c1ff3b]"
+          >
+            <FaGithub className="h-4 w-4" />
+          </a>
+          <a
+            href={portfolioData.hero.socials.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="text-[var(--text-muted)] transition-colors hover:text-[#c1ff3b]"
+          >
+            <FaLinkedinIn className="h-4 w-4" />
+          </a>
+          <a
+            href={`mailto:${portfolioData.hero.socials.email}`}
+            aria-label="Email"
+            className="text-[var(--text-muted)] transition-colors hover:text-[#c1ff3b]"
+          >
+            <Mail className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      {/* Floating Back to Top Button */}
+      <a
+        href="#top"
+        aria-label="Back to top"
+        className="fixed bottom-5 right-5 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-black/40 bg-[var(--accent)] text-[var(--accent-text)] shadow-[2px_2px_0px_0px_rgba(0,0,0,0.85)] transition-transform hover:-translate-y-1"
+      >
+        <ArrowUp className="h-4 w-4" />
+      </a>
     </footer>
   );
-};
-
-export default Footer;
+}
