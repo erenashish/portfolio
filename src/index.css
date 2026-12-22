@@ -257,18 +257,18 @@ html:not(.dark) .text-outline-strong {
   animation: sketch-type 0.9s ease-in-out infinite;
 }
 
-@keyframes sketch-leg {
+@keyframes sketch-3d {
   0%, 100% {
-    transform: translateX(0px) rotate(0deg);
+    transform: perspective(800px) translateY(0px) rotateY(-3deg) rotateX(1deg);
   }
   50% {
-    transform: translateX(4px) rotate(-2deg);
+    transform: perspective(800px) translateY(-6px) rotateY(3deg) rotateX(-1.5deg);
   }
 }
 
-.animate-sketch-leg {
-  transform-origin: 55% 60%;
-  animation: sketch-leg 1.8s ease-in-out infinite;
+.animate-sketch-3d {
+  animation: sketch-3d 4.5s ease-in-out infinite;
+  transform-style: preserve-3d;
 }
 
 /* Custom scrollbar */
